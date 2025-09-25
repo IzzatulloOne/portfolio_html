@@ -1,0 +1,18 @@
+// базовые переменные (используются при сборке в :root)
+$bg-light: #ffffff;
+$surface-light: #f7f7f7;
+$text-light: #222222;
+$muted-light: #6c6c6c;
+$accent-light: #18a0fb;
+$border-light: rgba(0,0,0,0.08);
+
+$bg-dark: #0b0d10;
+$surface-dark: #0f1215;
+$text-dark: #e6e6e6;
+$muted-dark: #a0a0a0;
+$accent-dark: #4aa3ff;
+$border-dark: rgba(255,255,255,0.08);
+
+// elevation shadows (можно корректировать)
+$elev-1-light: 0 1px 3px rgba(0,0,0,0.06);
+$elev-1-dark : 0 6px 18px rgba(0,0,0,0.6);

@@ -1,0 +1,61 @@
+@import 'theme';
+
+// глобальные базовые правила
+body {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* обводки/карточки — вторичное отделение от фона */
+.card, .timeline-panel, .profile-thumb, .chart {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--elev-1);
+  border-radius: 8px;
+}
+
+/* профильная миниатюра */
+.profile-thumb {
+  width: 140px;
+  height: 140px;
+  background-size: cover;
+  background-position: center;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.04); /* запасной тон для фото */
+  overflow: hidden;
+}
+
+/* кнопки и интерактивные элементы */
+.btn, input, textarea, select {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+}
+
+/* повышение контраста для границ в тёмной теме (если нужно) */
+html[data-theme="dark"] {
+  .profile-thumb { border-color: rgba(255,255,255,0.06); }
+  .card, .timeline-panel { border-color: rgba(255,255,255,0.06); }
+}
+
+/* фокус — важная часть, чтобы выделение не терялось */
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 60%, black 0%);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent 0%);
+}
+
+/* мелкие улучшения: светлая подсветка у hover/active */
+a:hover, .btn:hover {
+  filter: brightness(1.05);
+}
+
+/* если какой-то старый стиль жестко задавал background: #000 или color: #fff —
+   можно "перебить" его локально: */
+.fh5co-bg-color {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+}

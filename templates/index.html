@@ -1,0 +1,313 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>{{ profile.name|default:"Profile" }} — Профиль</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Шрифты -->
+  <link href="https://fonts.googleapis.com/css?family=Space+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Kaushan+Script&display=swap" rel="stylesheet">
+
+  <!-- Статические стили проекта -->
+  <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+  <link rel="stylesheet" href="{% static 'css/animate.css' %}">
+  <link rel="stylesheet" href="{% static 'css/icomoon.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <!-- Компилированная тема (scss -> css) -->
+  <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+
+  <!-- Минимальные inline-переменные и защиты (перекрываем критичные места) -->
+  <style>
+    :root{
+      --bg: #ffffff;
+      --surface: #f7f7f7;
+      --text: #222222;
+      --muted: #6c6c6c;
+      --accent: #18a0fb;
+      --border: rgba(0,0,0,0.08);
+      --elev-1: 0 6px 18px rgba(0,0,0,0.06);
+    }
+    html[data-theme="dark"]{
+      --bg: #0b0d10;
+      --surface: #0f1215;
+      --text: #e6e6e6;
+      --muted: #a0a0a0;
+      --accent: #4aa3ff;
+      --border: rgba(255,255,255,0.08);
+      --elev-1: 0 6px 18px rgba(0,0,0,0.6);
+    }
+    body { background: var(--bg); color: var(--text); }
+    .fh5co-bg-color { background: var(--surface) !important; color: var(--text) !important; }
+    .card, .timeline-panel, .profile-thumb, .chart { background: var(--card-bg, transparent); border: 1px solid var(--border); box-shadow: var(--elev-1); border-radius: 8px; }
+    .profile-thumb { width: 140px; height: 140px; background-size: cover; background-position: center; border-radius: 50%; margin: 0 auto 18px; }
+    :focus-visible { outline: 3px solid rgba(74,163,255,0.3); outline-offset: 2px; }
+    a { color: var(--accent); }
+    #theme-toggle { position: fixed; right: 18px; top: 18px; z-index: 9999; background: transparent; border: 1px solid rgba(255,255,255,0.06); padding: 8px 10px; border-radius: 8px; cursor: pointer; color: var(--text); backdrop-filter: blur(4px); }
+    /* Подстраховка против жёстких правил в style.css */
+    .fh5co-heading h2, .timeline-title, .company { color: var(--text) !important; }
+  </style>
+
+  <script src="{% static 'js/modernizr-2.6.2.min.js' %}"></script>
+</head>
+<body>
+  <!-- Переключатель темы -->
+  <button id="theme-toggle" aria-label="Переключить тему">🌙</button>
+
+  <div class="fh5co-loader"></div>
+  <div id="page">
+
+    <!-- HEADER -->
+    <header id="fh5co-header" class="fh5co-cover js-fullheight" role="banner"
+            style="background-image:url({% static 'images/cover_bg_3.jpg' %});" data-stellar-background-ratio="0.5">
+      <div class="overlay"></div>
+      <div class="container">
+        <div class="row">
+          <div class="col-md-8 col-md-offset-2 text-center">
+            <div class="display-t js-fullheight">
+              <div class="display-tc js-fullheight animate-box" data-animate-effect="fadeIn">
+
+                {% if profile.image %}
+                  <div class="profile-thumb" style="background-image: url('{{ profile.image.url }}');"></div>
+                {% else %}
+                  <div class="profile-thumb" style="background-image: url('{% static "images/default_profile.jpg" %}');"></div>
+                {% endif %}
+
+                <h1><span>{{ profile.name|default:"Имя" }}</span></h1>
+                <h3><span>{{ profile.title|default:"Должность" }}</span></h3>
+
+                <ul class="fh5co-social-icons">
+                  {% if profile.twitter %}<li><a href="{{ profile.twitter }}"><i class="icon-twitter2"></i></a></li>{% endif %}
+                  {% if profile.facebook %}<li><a href="{{ profile.facebook }}"><i class="icon-facebook2"></i></a></li>{% endif %}
+                  {% if profile.linkedin %}<li><a href="{{ profile.linkedin }}"><i class="icon-linkedin2"></i></a></li>{% endif %}
+                </ul>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="fh5co-about" class="animate-box">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-8 col-md-offset-2 text-center fh5co-heading">
+            <h2>About Me</h2>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4">
+            <ul class="info">
+              <li><span class="first-block">Full Name:</span><span class="second-block">{{ profile.name }}</span></li>
+              <li><span class="first-block">Phone:</span><span class="second-block">{{ profile.phone }}</span></li>
+              <li><span class="first-block">Email:</span><span class="second-block">{{ profile.email }}</span></li>
+              <li><span class="first-block">Website:</span><span class="second-block">{{ profile.website }}</span></li>
+              <li><span class="first-block">Address:</span><span class="second-block">{{ profile.address }}</span></li>
+            </ul>
+          </div>
+
+          <div class="col-md-8">
+            <h2>Hello There!</h2>
+            <p>{{ profile.bio }}</p>
+
+            <ul class="fh5co-social-icons">
+              {% if profile.twitter %}<li><a href="{{ profile.twitter }}"><i class="icon-twitter2"></i></a></li>{% endif %}
+              {% if profile.facebook %}<li><a href="{{ profile.facebook }}"><i class="icon-facebook3"></i></a></li>{% endif %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME -->
+    <section id="fh5co-resume" class="fh5co-bg-color">
+      <div class="container">
+        <div class="row animate-box">
+          <div class="col-md-8 col-md-offset-2 text-center fh5co-heading">
+            <h2>My Resume</h2>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-12">
+            <ul class="timeline">
+              <li class="timeline-heading text-center animate-box">
+                <div><h3>Work Experience</h3></div>
+              </li>
+
+              {% for experience in experiences %}
+              <li class="animate-box timeline-unverted">
+                <div class="timeline-badge"><i class="icon-suitcase"></i></div>
+                <div class="timeline-panel">
+                  <div class="timeline-heading">
+                    <h3 class="timeline-title">{{ experience.title }}</h3>
+                    <span class="company">{{ experience.company }} - {{ experience.start_date }} - {{ experience.end_date }}</span>
+                  </div>
+                  <div class="timeline-body">
+                    <p>{{ experience.description }}</p>
+                  </div>
+                </div>
+              </li>
+              {% empty %}
+              <li class="animate-box timeline-unverted">
+                <div class="timeline-panel">
+                  <div class="timeline-body">
+                    <p>Опыт работы не добавлен.</p>
+                  </div>
+                </div>
+              </li>
+              {% endfor %}
+
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="fh5co-skills" class="animate-box">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-8 col-md-offset-2 text-center fh5co-heading">
+            <h2>Skills</h2>
+          </div>
+        </div>
+
+        <div class="row row-pb-md">
+          {% for skill in skills %}
+          <div class="col-md-3 col-sm-6 col-xs-12 text-center">
+            <div class="chart" data-percent="{{ skill.percentage }}">
+              <span><strong>{{ skill.name }}</strong> {{ skill.percentage }}%</span>
+            </div>
+          </div>
+          {% empty %}
+            <div class="col-md-12 text-center"><p>Навыки не добавлены.</p></div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / CONSULT -->
+    <section id="fh5co-consult">
+      <div class="video fh5co-video" style="background-image: url({% static 'images/cover_bg_1.jpg' %});">
+        <div class="overlay"></div>
+      </div>
+
+      <div class="choose animate-box">
+        <h2>Contact</h2>
+        <form action="#" method="post">
+          {% csrf_token %}
+          <div class="row form-group">
+            <div class="col-md-6">
+              <input type="text" name="name" id="name" class="form-control" placeholder="Your name" required>
+            </div>
+          </div>
+
+          <div class="row form-group">
+            <div class="col-md-12">
+              <input type="email" name="email" id="email" class="form-control" placeholder="Your email address" required>
+            </div>
+          </div>
+
+          <div class="row form-group">
+            <div class="col-md-12">
+              <input type="text" name="subject" id="subject" class="form-control" placeholder="Subject">
+            </div>
+          </div>
+
+          <div class="row form-group">
+            <div class="col-md-12">
+              <textarea name="message" id="message" cols="30" rows="10" class="form-control" placeholder="Say something about us" required></textarea>
+            </div>
+          </div>
+
+          <div class="row form-group">
+            <div class="col-md-12">
+              <div class="radio">
+                <label><input type="radio" name="is_read" value="true"> Read</label>
+                <label><input type="radio" name="is_read" value="false" checked> Unread</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <input type="submit" value="Send Message" class="btn btn-primary">
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="fh5co-footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12 text-center">
+            <p>&copy; {{ now|date:"Y" }} Free HTML5 Template. All Rights Reserved. <br>Designed by <a href="http://freehtml5.co" target="_blank" rel="noopener">FreeHTML5.co</a></p>
+          </div>
+        </div> 	
+      </div>
+    </footer>
+
+  </div> <!-- /page -->
+
+  <div class="gototop js-top">
+    <a href="#" class="js-gotop"><i class="icon-arrow-up22"></i></a>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="{% static 'js/jquery.min.js' %}"></script>
+  <script src="{% static 'js/jquery.easing.1.3.js' %}"></script>
+  <script src="{% static 'js/bootstrap.min.js' %}"></script>
+  <script src="{% static 'js/jquery.waypoints.min.js' %}"></script>
+  <script src="{% static 'js/jquery.stellar.min.js' %}"></script>
+  <script src="{% static 'js/jquery.easypiechart.min.js' %}"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+
+  <!-- Тема: переключение и начальная установка -->
+  <script>
+    (function(){
+      const root = document.documentElement;
+      const toggle = document.getElementById('theme-toggle');
+
+      // прочитать сохранённую тему
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        root.setAttribute('data-theme', 'dark');
+        toggle.textContent = '☀️';
+      } else {
+        root.removeAttribute('data-theme');
+        toggle.textContent = '🌙';
+      }
+
+      toggle.addEventListener('click', function(){
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          root.removeAttribute('data-theme');
+          localStorage.setItem('theme', 'light');
+          toggle.textContent = '🌙';
+        } else {
+          root.setAttribute('data-theme', 'dark');
+          localStorage.setItem('theme', 'dark');
+          toggle.textContent = '☀️';
+        }
+
+        // если есть графики (EasyPieChart) — перерисовать их:
+        if (window.jQuery && typeof $.fn.easyPieChart === 'function') {
+          $('.chart').each(function(){
+            const $el = $(this);
+            const val = $el.data('easyPieChart') ? $el.data('easyPieChart').options : null;
+            // простая перерисовка: уничтожить/инициализировать, если нужно (в main.js добавь поддержку)
+          });
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

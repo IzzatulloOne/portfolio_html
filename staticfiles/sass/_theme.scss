@@ -1,0 +1,25 @@
+@import 'variables';
+
+// экспортируем переменные в CSS-переменные
+:root {
+  --bg: #{$bg-light};
+  --surface: #{$surface-light};
+  --text: #{$text-light};
+  --muted: #{$muted-light};
+  --accent: #{$accent-light};
+  --border: #{$border-light};
+  --elev-1: #{$elev-1-light};
+  --card-bg: var(--surface);
+}
+
+/* тёмная тема переопределяет только нужные переменные */
+html[data-theme="dark"] {
+  --bg: #{$bg-dark};
+  --surface: #{$surface-dark};
+  --text: #{$text-dark};
+  --muted: #{$muted-dark};
+  --accent: #{$accent-dark};
+  --border: #{$border-dark};
+  --elev-1: #{$elev-1-dark};
+  --card-bg: var(--surface);
+}
